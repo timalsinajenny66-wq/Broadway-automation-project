@@ -29,7 +29,6 @@ public class PerformCheckout {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
 
         try {
-            // LOGIN
             driver.get("https://www.saucedemo.com/");
             pause(1000);
 
@@ -44,11 +43,8 @@ public class PerformCheckout {
             driver.findElement(By.id("login-button")).click();
             pause(1500);
 
-            // INVENTORY
             wait.until(ExpectedConditions.urlContains("inventory"));
-            pause(1000);
-
-            // ADD ITEM
+            pause(1000
             wait.until(ExpectedConditions.elementToBeClickable(
                     By.id("add-to-cart-sauce-labs-backpack"))).click();
             pause(1000);
@@ -56,7 +52,7 @@ public class PerformCheckout {
             driver.findElement(By.className("shopping_cart_link")).click();
             pause(1500);
 
-            // CHECKOUT STEP ONE
+
             wait.until(ExpectedConditions.elementToBeClickable(By.id("checkout"))).click();
             pause(1000);
 
@@ -80,7 +76,7 @@ public class PerformCheckout {
             driver.findElement(By.id("finish")).click();
             pause(1500);
 
-            // CONFIRMATION
+
             WebElement confirmation =
                     wait.until(ExpectedConditions.visibilityOfElementLocated(
                             By.className("complete-header")));
